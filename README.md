@@ -4,6 +4,9 @@
 
 **6 个分类 · 25 个 skill**，来自 3 个工作区的收件箱：品牌小红书图文制作工具 8 个、昂刻素材工作区 7 个、电商图片工作区 10 个。
 
+> 浏览版网站：https://pd-xuhui.github.io/skills/ ｜ 仓库索引：[catalog.json](catalog.json)
+> 改完 skill 后运行 `node scripts/build-catalog.mjs` 重新生成索引，网站会自动重建。
+
 ## 怎么用
 
 - 一个 skill = 一个文件夹，入口是 `SKILL.md`。frontmatter 里的 `name` + `description` 就是「它解决什么、什么时候该用它」。
