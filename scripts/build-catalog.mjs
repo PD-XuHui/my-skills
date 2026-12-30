@@ -149,21 +149,21 @@ function pickProblem(sectionContent, description) {
 function pickOutputs(sectionContent, outputFormatContent) {
   const usable = (list) => list.filter((t) => t.length >= 6 && !/[:：]$/.test(t));
 
-  // 「**输出**：…」行内形式
-  const inlineOut = sectionContent.match(/\*\*输出\*\*[:：]\s*(.+)/);
-  if (inlineOut) {
-    const text = clean(inlineOut[1]);
-    if (text.length >= 6) {
-      // 输出行里常有「另附…」，按句号拆成最多 3 条
-      return usable(text.split(/[；;]/).map((s) => s.replace(/[。.]$/, '').trim())).slice(0, 3);
-    }
-  }
-
-  // 「**输出**」独立成行的列表块
-  const outIdx = sectionContent.search(/\*\*输出\*\*\s*$/m);
+  const outIdx = sectionContent.search(/\*\*输出\*\*/);
   if (outIdx !== -1) {
-    const items = usable(listItems(sectionContent.slice(outIdx), 3));
+    const block = sectionContent.slice(outIdx);
+
+    // 优先取「**输出**」之后紧跟的列表项（最常见的写法）
+    const items = usable(listItems(block, 3));
     if (items.length) return items;
+
+    // 其次取行内写法「**输出**：一句话；另一句」
+    const inlineOut = block.match(/\*\*输出\*\*[:：]\s*(.+)/);
+    if (inlineOut) {
+      const text = clean(inlineOut[1]);
+      const parts = usable(text.split(/[；;，,]/).map((s) => s.replace(/[。.]$/, '').trim()));
+      if (parts.length) return parts.slice(0, 3);
+    }
   }
 
   const fromFormat = usable(listItems(outputFormatContent, 3));
